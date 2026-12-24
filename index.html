@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a1a">
+  <title>Merry Christmas, Prerna</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <audio id="backgroundMusic" src="christmas.mp3" autoplay loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Play Christmas music" aria-pressed="false" title="Play Christmas music">
+    <span aria-hidden="true">♫</span>
+  </button>
+  <button class="snow-toggle" id="snowToggle" type="button" aria-label="Pause snowfall" aria-pressed="true" title="Pause snowfall">
+    <span aria-hidden="true">❄</span>
+  </button>
+  <main class="page">
+    <p class="eyebrow">A little Christmas magic, just for you</p>
+    <h1>Merry Christmas,<br><span>Prerna</span> <span aria-hidden="true">🎄</span></h1>
+    <p class="intro">You make every season feel like a fairytale.</p>
+
+    <button class="tree-scene" id="treeTrigger" type="button" aria-label="Hover over or click the Christmas tree for a Christmas message and to unlock the gifts">
+      <span class="tree-star" aria-hidden="true">★</span>
+      <span class="tree-layer layer-one"></span>
+      <span class="tree-layer layer-two"></span>
+      <span class="tree-layer layer-three"></span>
+      <span class="tree-trunk"></span>
+      <i class="light l1" style="--light-color:#ffdf72;--delay:.2s"></i>
+      <i class="light l2" style="--light-color:#ff7182;--delay:1s"></i>
+      <i class="light l3" style="--light-color:#8de9c1;--delay:.6s"></i>
+      <i class="light l4" style="--light-color:#83c9ff;--delay:1.3s"></i>
+      <i class="light l5" style="--light-color:#ffd36e;--delay:.8s"></i>
+      <i class="light l6" style="--light-color:#ff8494;--delay:.3s"></i>
+      <i class="light l7" style="--light-color:#9ee7bb;--delay:1.5s"></i>
+      <i class="light l8" style="--light-color:#f7d56d;--delay:.9s"></i>
+      <i class="light l9" style="--light-color:#9bcfff;--delay:.1s"></i>
+    </button>
+
+    <p class="instruction">Five little surprises, all from my heart · open a gift</p>
+    <p class="tree-gate-notice" id="treeGateNotice" role="status" hidden>Before opening a gift, click or hover over the Christmas tree once 🎄</p>
+    <div class="gifts" aria-label="Five Christmas gifts">
+      <button class="gift gift-1" type="button" data-gift="0" aria-label="Open gift one">
+        <span class="gift-box" aria-hidden="true"></span><span class="gift-number">01</span>
+      </button>
+      <button class="gift gift-2" type="button" data-gift="1" aria-label="Open gift two">
+        <span class="gift-box" aria-hidden="true"></span><span class="gift-number">02</span>
+      </button>
+      <button class="gift gift-3" type="button" data-gift="2" aria-label="Open gift three">
+        <span class="gift-box" aria-hidden="true"></span><span class="gift-number">03</span>
+      </button>
+      <button class="gift gift-4" type="button" data-gift="3" aria-label="Open gift four">
+        <span class="gift-box" aria-hidden="true"></span><span class="gift-number">04</span>
+      </button>
+      <button class="gift gift-5" type="button" data-gift="4" aria-label="Open the special gift">
+        <span class="gift-box" aria-hidden="true"></span><span class="gift-number">05</span>
+      </button>
+    </div>
+    <p class="footer-note">Made with all my heart, just for you <span aria-hidden="true">♥</span></p>
+  </main>
+
+  <div class="overlay greeting-overlay" id="greetingOverlay" aria-hidden="true">
+    <section class="greeting-card" role="dialog" aria-modal="true" aria-labelledby="greetingTitle">
+      <button class="close-button" id="closeGreeting" type="button" aria-label="Close Christmas message">×</button>
+      <p class="greeting-kicker">A little wish, from my heart</p>
+      <h2 class="greeting-title" id="greetingTitle">Merry Christmas, Prerna! 🎄</h2>
+      <img class="greeting-photo" src="ff/gift4-1.jpeg" alt="A favorite photo of us together at the cinema">
+      <p class="greeting-message">Merry Christmas! 🎄❤️✨ I hope this Christmas brings you all the happiness, love, and peace that you deserve. May every moment of your day be filled with warmth, beautiful memories, and endless smiles. I genuinely wish that all your dreams come true and that life keeps giving you countless reasons to be happy. No matter what, keep that beautiful smile on your face because it makes everything a little brighter. Take care of yourself and have the most magical Christmas. Sending you lots of love and warm wishes! ❤️🎅🏻✨</p>
+    </section>
+  </div>
+
+  <div class="overlay" id="messageOverlay" aria-hidden="true">
+    <section class="message-card" role="dialog" aria-modal="true" aria-labelledby="messageText">
+      <button class="close-button" type="button" aria-label="Close message">×</button>
+      <div class="card-ornament" aria-hidden="true">✦</div>
+      <p class="message-label" id="messageLabel">A little note for you</p>
+      <button class="surprise-art" id="surpriseArt" type="button" aria-label="Tap to reveal this gift's photos" aria-expanded="false" aria-controls="photoGallery">♥</button>
+      <p class="message-text" id="messageText"></p>
+      <p class="surprise-note" id="surpriseNote"></p>
+      <p class="photo-hint" id="photoHint">Before you close this gift, tap the emoji 💕</p>
+      <div class="proposal-actions" id="proposalActions" hidden>
+        <button class="answer yes-button" id="yesButton" type="button">YES! 💖</button>
+        <button class="answer no-button" id="noButton" type="button">No 😢</button>
+      </div>
+      <button class="replay-button" id="replayButton" type="button" hidden>Celebrate again ✨</button>
+    </section>
+    <section class="photo-gallery" id="photoGallery" role="dialog" aria-modal="true" aria-labelledby="galleryHeading" aria-hidden="true" hidden>
+      <button class="photo-close" id="photoClose" type="button">Back to gift <span aria-hidden="true">×</span></button>
+      <p class="gallery-heading" id="galleryHeading"></p>
+      <figure class="photo-card" id="photoCard">
+        <img class="photo-card-image" id="galleryImage" alt="">
+        <figcaption class="photo-card-caption" id="galleryCaption"></figcaption>
+      </figure>
+      <p class="gallery-hint">Each memory gently zooms, then drifts into the next on repeat</p>
+      <div class="gallery-controls">
+        <button class="carousel-toggle" id="carouselToggle" type="button" aria-label="Pause photo carousel" aria-pressed="false">Ⅱ</button>
+        <p class="photo-count" id="photoCount" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
