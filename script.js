@@ -17,7 +17,7 @@
       const photoSets = [
         ["1.jpeg", "2.jpeg", "4.jpeg", "5.jpeg", "21.jpeg", "29.jpeg", "37.jpeg"],
         ["34.jpeg", "35.jpeg", "11.jpeg"],
-        ["6.jpeg", "8.jpeg", "22.jpeg", "23.jpeg", "24.jpeg", "25.jpeg"],
+        ["8.jpeg", "22.jpeg", "23.jpeg", "24.jpeg", "25.jpeg"],
         ["30.jpeg", "31.jpeg", "32.jpeg", "20.jpeg", "17.jpeg", "38.jpeg"],
         ["19.jpeg", "12.jpeg", "14.jpeg", "16.jpeg", "7.jpeg", "26.jpeg", "36.jpeg", "39.jpeg", "13.jpeg", "27.jpeg"]
       ];
