@@ -61,11 +61,13 @@
       let proposalAccepted = false;
       let treeUnlocked = false;
 
+
       function setMusicButton(playing, label) {
         musicToggle.setAttribute("aria-pressed", String(playing));
         musicToggle.setAttribute("aria-label", label);
         musicToggle.title = label;
       }
+
 
       function startMusic() {
         const playback = backgroundMusic.play();
