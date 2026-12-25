@@ -131,7 +131,7 @@
       function updatePhoto() {
         const filename = galleryPhotos[currentPhoto];
         const name = filename.replace(/\.jpeg$/i, "");
-        galleryImage.src = `ff/${filename}`;
+        galleryImage.src = `Images/${filename}`;
         galleryImage.alt = `Photo ${name}`;
         galleryCaption.textContent = name;
         photoCount.textContent = `${currentPhoto + 1} / ${galleryPhotos.length} · ${carouselPaused ? "paused" : "looping"}`;
