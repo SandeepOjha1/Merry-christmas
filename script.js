@@ -19,7 +19,7 @@
         ["34.jpeg", "35.jpeg", "11.jpeg"],
         ["8.jpeg", "22.jpeg", "23.jpeg", "24.jpeg", "25.jpeg"],
         ["30.jpeg", "31.jpeg", "32.jpeg", "20.jpeg", "17.jpeg", "38.jpeg"],
-        ["19.jpeg", "12.jpeg", "14.jpeg", "16.jpeg", "7.jpeg", "26.jpeg", "36.jpeg", "39.jpeg", "13.jpeg", "27.jpeg"]
+        ["49.jpeg", "7.jpeg", "46.jpeg","47.jpeg", "45.jpeg", "14.jpeg", "16.jpeg", "39.jpeg", "43.jpeg", "42.jpeg", "44.jpeg", "12.jpeg", "41.jpeg", "40.jpeg", "13.jpeg"]
       ];
       const giftButtons = [...document.querySelectorAll(".gift")];
       const overlay = document.getElementById("messageOverlay");
