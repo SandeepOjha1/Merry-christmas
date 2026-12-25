@@ -15,11 +15,11 @@
       ];
       const proposalNote = "I don't know how to explain it, but you make me smile like no one else does. ❤️ I just wanna make more beautiful memories with you, share every little thing, and be there for you always. Sooo, will you be mine? 🥹💕";
       const photoSets = [
-        ["gift1-1.jpeg", "gift1-2.jpeg", "gift5-7.jpeg"],
-        ["gift2-1.jpeg", "gift5-4.jpeg", "gift5-5.jpeg"],
-        ["gift5-1.jpeg", "gift5-2.jpeg", "gift5-3.jpeg"],
-        ["gift4-1.jpeg", "gift3-1.jpeg", "gift5-6.jpeg"],
-        ["gift5-8.jpeg", "gift5-9.jpeg"]
+        ["1.jpeg", "2.jpeg", "4.jpeg", "5.jpeg", "21.jpeg", "29.jpeg", "37.jpeg"],
+        ["34.jpeg", "35.jpeg", "11.jpeg"],
+        ["6.jpeg", "8.jpeg", "22.jpeg", "23.jpeg", "24.jpeg", "25.jpeg"],
+        ["30.jpeg", "31.jpeg", "32.jpeg", "20.jpeg", "17.jpeg", "38.jpeg"],
+        ["19.jpeg", "12.jpeg", "14.jpeg", "16.jpeg", "7.jpeg", "26.jpeg", "36.jpeg", "39.jpeg", "13.jpeg", "27.jpeg"]
       ];
       const giftButtons = [...document.querySelectorAll(".gift")];
       const overlay = document.getElementById("messageOverlay");
@@ -349,7 +349,7 @@
             photoHint.classList.add("is-reminder");
             return;
           }
-          showPhotos(activeGift === 4 ? [0, 1, 2, 3, 4] : [activeGift], activeGift === 4);
+          showPhotos([activeGift], false);
         } else {
           hidePhotos();
         }
